@@ -4,7 +4,7 @@
 worktree_create не может найти git в PATH.
 
 Использование:
-  & .\scripts\create-worktree.ps1 -Name forge-demo-total
+  & .\.opencode\skills\agentforge\scripts\create-worktree.ps1 -Name forge-demo-total
 #>
 param(
     [Parameter(Mandatory = $true)]
@@ -16,7 +16,15 @@ $ErrorActionPreference = "Stop"
 $git = & (Join-Path $PSScriptRoot 'find-git.ps1')
 if (-not $git) { throw "git.exe не найден" }
 
-$project = Split-Path -Parent $PSScriptRoot
+# Корень проекта ищем вверх от скилла по наличию .opencode — так скрипт
+# работает и в клоне AgentForge, и после копирования одной папки .opencode
+# в любой другой проект.
+$project = $PSScriptRoot
+while ($project -and -not (Test-Path -LiteralPath (Join-Path $project '.opencode'))) {
+    $project = Split-Path -Parent $project
+}
+if (-not $project) { throw "Не найден корень проекта с каталогом .opencode" }
+
 $target = Join-Path $project (Join-Path '.worktrees' $Name)
 $branch = $Name
 

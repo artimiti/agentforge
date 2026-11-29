@@ -16,21 +16,21 @@
 git --version
 ```
 
-Если git портативный и не в PATH, задайте переменную окружения `AGENTFORGE_GIT` с полным путём к `git.exe` и/или добавьте папку `cmd` portable git в PATH сессии. На этой машине найдены:
+Если git портативный и не в PATH, задайте переменную окружения `AGENTFORGE_GIT` с полным путём к `git.exe` и/или добавьте папку `cmd` portable git в PATH сессии. Типичные размещения на Windows:
 
-- `D:\Portable\PortableApps\PortableGit\cmd\git.exe` (2.54.0)
-- `D:\Portable\PortableApps\Git\cmd\git.exe` (2.56.0)
+- `<папка PortableGit>\cmd\git.exe`
+- `C:\Program Files\Git\cmd\git.exe`
 
-Проверить конкретный путь можно так:
+Проверить заданный путь можно так:
 
 ```powershell
-& 'D:\Portable\PortableApps\PortableGit\cmd\git.exe' --version
+& $env:AGENTFORGE_GIT --version
 ```
 
-Для переносимости между машинами не хардкодьте эти пути в агенты: используйте переменную окружения. Готовый поисковик лежит в `scripts/find-git.ps1`:
+Для переносимости между машинами не хардкодьте эти пути в агенты: используйте переменную окружения. Готовый поисковик лежит в `.opencode/skills/agentforge/scripts/find-git.ps1`:
 
 ```powershell
-& .\scripts\find-git.ps1
+& .\.opencode\skills\agentforge\scripts\find-git.ps1
 ```
 
 Он печатает путь к git.exe, проверяя сначала `AGENTFORGE_GIT`, потом PATH, потом известные портативные размещения.
@@ -38,7 +38,7 @@ git --version
 Если встроенный `tools.opencode.worktree_create` вернул «Unable to create worktree», используйте fallback:
 
 ```powershell
-& .\scripts\create-worktree.ps1 -Name forge-my-task
+& .\.opencode\skills\agentforge\scripts\create-worktree.ps1 -Name forge-my-task
 ```
 
 Скрипт создаст ветку с этим именем и копию в `.worktrees/`, затем напечатает абсолютный путь. Каталог `.worktrees/` уже исключён в `.gitignore`.

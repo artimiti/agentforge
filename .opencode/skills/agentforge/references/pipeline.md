@@ -38,10 +38,10 @@ return r;
 Если инструмент вернул «Unable to create worktree», это почти всегда значит, что git портативный и не найден в PATH процесса OpenCode. Fallback:
 
 ```powershell
-& .\scripts\create-worktree.ps1 -Name forge-<slug>
+& .\.opencode\skills\agentforge\scripts\create-worktree.ps1 -Name forge-<slug>
 ```
 
-Скрипт ищет git через `scripts/find-git.ps1` и печатает абсолютный путь. Если и он не помог — стоп, объяснение пользователю, никакой подмены копированием папок без его согласия.
+Скрипт ищет git через `.opencode/skills/agentforge/scripts/find-git.ps1` и печатает абсолютный путь. Если и он не помог — стоп, объяснение пользователю, никакой подмены копированием папок без его согласия.
 
 ## Шаг 4. Тесты до кода
 

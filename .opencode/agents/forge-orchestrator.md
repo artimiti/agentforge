@@ -59,7 +59,7 @@ return r; // абсолютный путь копии проекта
 Если инструмент вернул «Unable to create worktree», используй fallback через shell — git может быть портативным и отсутствовать в PATH:
 
 ```powershell
-& .\scripts\create-worktree.ps1 -Name forge-<slug>
+& .\.opencode\skills\agentforge\scripts\create-worktree.ps1 -Name forge-<slug>
 ```
 
 Скрипт напечатает абсолютный путь к копии. Если и он не помог — остановись и сообщи пользователю, не имитируй изоляцию копированием папок молча.
