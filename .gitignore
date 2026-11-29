@@ -4,3 +4,23 @@ node_modules/
 *.log
 .DS_Store
 Thumbs.db
+desktop.ini
+.freebuff/
+.claude/
+.cursor/
+install-log-*.txt
+
+# Протокол agent-workflow (runtime, не исходники)
+workflow/PROTOCOL-ON
+workflow/sessions/
+workflow/claims/
+workflow/.protocol.lock/
+workflow/.protocol.lock.stale.*/
+workflow/tasks/
+workflow/checkpoints/**/*.tmp
+workflow/recovery/
+
+# Секреты и локальные настройки
+.env
+.env.local
+*.local.json

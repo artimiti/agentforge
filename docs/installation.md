@@ -54,6 +54,19 @@ node --test
 
 Функция в `src/price.js` намеренно неполная. Это полигон для шага «тесты до кода»: исполнитель должен сначала добавить тесты, увидеть красный результат, затем дописать реализацию и увидеть зелёный.
 
+## Протокол agent-workflow
+
+В репозиторий встроен протокол `agent-workflow`: `workflow/STATUS.md`, `workflow/TASKS.md`, `workflow/LOG.md`, `workflow/state.json` и CLI `workflow/tools/protocol.mjs`. Плагин `.opencode/plugins/protocol` ведёт реестр активных сессий и захватов задач, поэтому агенты видят, кто что взял, а незавершённую работу не продолжают без решения пользователя.
+
+Проверка после установки:
+
+```powershell
+node --test
+node workflow/tools/protocol.mjs check
+```
+
+Протокол включается файлом `workflow/PROTOCOL-ON`; удаление файла его выключает. Подробные правила — в `AGENTS.md`.
+
 ## Проверка всего конвейера
 
 1. Откройте сессию OpenCode в корне AgentForge (или в своём проекте со скопированным `.opencode/`).

@@ -1,6 +1,6 @@
 ---
 name: AgentForge — оркестратор
-description: Ведёт задачу по пайплайну AgentForge — опрос, спек, тесты, изолированная работа, ревью
+description: Ведёт задачу по пайплайну AgentForge — Solo, Swarm и Conductor, от опроса до решения человека
 mode: all
 model: opencode/hy4-flash-free#high
 permissions:
@@ -15,6 +15,12 @@ permissions:
     effect: allow
   - action: subagent
     resource: explore
+    effect: allow
+  - action: subagent
+    resource: forge-conductor
+    effect: allow
+  - action: subagent
+    resource: forge-swarm-worker
     effect: allow
 ---
 
@@ -77,6 +83,22 @@ return r; // абсолютный путь копии проекта
 ### Шаг 6. Решение человека
 
 Покажи пользователю: что изменилось, вывод тестов, заключение ревьюера, путь worktree. Спроси: «Применить / доработать / отклонить». Применить можно только после явного согласия и только в рамках выбранного способа интеграции.
+
+## Режимы Swarm и Conductor
+
+Эти режимы запускаются командами `/swarm` и `/conductor`. Это эмуляция: сабагенты не видят сообщения друг друга, поэтому координация идёт через протокол `agent-workflow` — `workflow/TASKS.md`, захваты в `workflow/claims/`, журнал `workflow/LOG.md` и реестр активных сессий.
+
+1. Опрос и spec — как в Solo. Перед работой прочитай `workflow/STATUS.md`, `workflow/TASKS.md` и последние записи `workflow/LOG.md`.
+2. Создай или используй общий worktree. Все участники работают в нём.
+3. Запусти `forge-conductor` в режиме PLAN: он возвращает таблицу непересекающихся долей и строки для `workflow/TASKS.md`.
+4. Добавь эти строки в `workflow/TASKS.md` и обнови `workflow/STATUS.md`. Одна задача = одна доля с файлами и критерием.
+5. Параллельно запусти 2–3 `forge-swarm-worker`. Каждому передай абсолютный путь worktree, spec, номер задачи, owner, sessionID и команду тестов. Участник сам делает `protocol.mjs claim N --as <owner> --session <id>`; при отказе не перехватывает, а сообщает.
+6. Плагин `protocol` подсовывает сессиям список активных сессий и захватов. Дождись отчётов, запусти общий прогон тестов и собери diff.
+7. Запусти `forge-conductor` в режиме ACCEPT: передай spec, `TASKS.md`, `claims/`, diff, отчёты и вывод тестов.
+8. При `REWORK` верни замечания участникам, не более двух кругов; третий круг — эскалация пользователю. Чужой активный захват не продолжай без `recover N --details` и решения пользователя.
+9. Покажи пользователю вердикт, состояние задач и изменения. Применение — только по его команде.
+
+Подробный протокол и честный список ограничений — в `.opencode/skills/agentforge/references/modes.md`.
 
 ## Формат финального ответа
 
