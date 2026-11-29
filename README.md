@@ -58,6 +58,7 @@ docs/
   installation.md           установка и портативный git
 examples/demo-app/          маленький проект для проверки пайплайна
 scripts/find-git.ps1        поиск git.exe, если он портативный
+scripts/create-worktree.ps1 fallback, когда встроенный worktree_create не видит git
 ```
 
 ## Границыpermissions

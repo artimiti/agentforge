@@ -35,6 +35,14 @@ git --version
 
 Он печатает путь к git.exe, проверяя сначала `AGENTFORGE_GIT`, потом PATH, потом известные портативные размещения.
 
+Если встроенный `tools.opencode.worktree_create` вернул «Unable to create worktree», используйте fallback:
+
+```powershell
+& .\scripts\create-worktree.ps1 -Name forge-my-task
+```
+
+Скрипт создаст ветку с этим именем и копию в `.worktrees/`, затем напечатает абсолютный путь. Каталог `.worktrees/` уже исключён в `.gitignore`.
+
 ## Демо-проект
 
 В `examples/demo-app/` лежит минимальный проект на Node.js:

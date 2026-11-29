@@ -1,4 +1,5 @@
 node_modules/
+.worktrees/
 .agentforge/runs/
 *.log
 .DS_Store
